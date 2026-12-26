@@ -1,0 +1,10 @@
+chart:
+  image:
+    name: alpine/helm:3.17.3
+    entrypoint: [""]
+  script:
+    - sh render.sh
+    - helm package chart
+  artifacts:
+    paths: ["cloudops-*.tgz"]
+    expire_in: 7 days

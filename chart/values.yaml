@@ -1,0 +1,13 @@
+image: amolsaraf2076/cloudops-toolkit@sha256:a5615cc59ed9e130050bb2d63a0655dbb937c33db65d39bb4f457122111159a9
+replicas: 2
+readinessPath: /ready
+autoscaling:
+  enabled: false
+  min: 2
+  max: 6
+  cpu: 70
+ingress:
+  enabled: false
+  className: nginx
+  host: dashboard.example.org
+  tlsSecret: dashboard-tls

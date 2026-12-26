@@ -1,0 +1,21 @@
+name: Helm and rollback drill
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+        with:
+          version: v3.17.3
+      - run: sh render.sh
+      - run: docker run --rm -v /tmp:/schemas:ro ghcr.io/yannh/kubeconform:v0.6.7 -strict -summary -kubernetes-version 1.31.0 /schemas/base.yaml /schemas/edge.yaml
+      - uses: helm/kind-action@v1
+        with:
+          cluster_name: cloudops-ci
+      - run: bash rollout.sh
+      - if: failure()
+        run: kubectl get pods,events -A || true

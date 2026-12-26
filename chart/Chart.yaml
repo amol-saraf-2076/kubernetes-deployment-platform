@@ -1,0 +1,6 @@
+apiVersion: v2
+name: cloudops
+description: A rolling deployment for the CloudOps cost and incident dashboard
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
